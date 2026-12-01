@@ -694,6 +694,8 @@ install_dev_tools() {
     # Install bash-completion
     install_bash_completion
 
+    curl -fsSL https://huacnlee.github.io/cargo/install.sh | sh
+
     success "Development tools setup complete."
 }
 # Main function to invoke install-vim.sh

@@ -79,3 +79,9 @@ for dir in "${dirs[@]}"; do
     echo "Created and linked: $dir -> $noindex"
   fi
 done
+
+for d in "$HOME"/.*.noindex; do
+  [ -d "$d" ] || continue
+  count=$(mdfind -onlyin "$d" 'kMDItemFSName == "*"' 2>/dev/null | wc -l | tr -d ' ')
+  printf '%s indexed: %s\n' "$count" "$d"
+done
